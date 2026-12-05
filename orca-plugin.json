@@ -3,7 +3,7 @@
   "manifestVersion": 2,
   "id": "token-usage",
   "name": "Token Usage",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Local-first token usage dashboard powered by Tokscale CLI reports.",
   "engines": {
     "orca": ">=1.4.248"
@@ -72,7 +72,7 @@
       {
         "key": "colorMode",
         "title": "Heatmap color mode",
-        "description": "Orca components currently expose theme tones rather than exact custom colors; the selected mode is preserved for the adapter boundary.",
+        "description": "Green uses GitHub-style quartiles; model color tints each day by its dominant model family.",
         "type": "string",
         "default": "green",
         "enum": [
@@ -169,5 +169,11 @@
   "cover": {
     "path": "images/cover.png",
     "alt": "Token Usage cover: a GitHub-style green contribution heatmap below the title and tagline"
-  }
+  },
+  "author": {
+    "name": "pippirium",
+    "url": "https://github.com/pippirium"
+  },
+  "repository": "https://github.com/pippirium/orca-token-usage",
+  "homepage": "https://github.com/pippirium/orca-token-usage"
 }
