@@ -5,7 +5,7 @@ Local-first token usage dashboard for [Orca](https://orca.dev), powered by [Toks
 ## Features
 
 - **Lifetime, unlimited history**: daily token usage is collected locally and kept indefinitely, so totals survive agent log rotation and deletion (best effort; see Known limitations).
-- **Activity heatmap**: GitHub-style calendar heatmap with streaks, maximums and per-day detail, rendered with native Orca theme tones.
+- **Activity heatmap**: GitHub-style calendar heatmap with exact green quartiles, streaks, maximums and per-day detail, rendered in an html panel that follows the Orca theme.
 - **Breakdowns**: provider → family → model tree, per-agent, per-workspace attribution, input/output/cache/reasoning token buckets.
 - **Cost estimates**: exact-decimal USD/JPY conversion with explicit unknown/partial states when prices or FX rates are unavailable.
 - **Status bar item**: today / week / month / all-time / cost at a glance.
@@ -30,7 +30,6 @@ The plugin runs as a `trusted-worker` and Orca will ask you to approve its capab
 
 Host API constraints (verified against Orca 1.4.281):
 
-- The components panel API exposes theme tones rather than arbitrary colors, so heatmap intensity is approximated with theme tones and text levels instead of exact GitHub greens; exact totals are always shown in the table.
 - Orca has no public API for a worker to focus a sidebar panel, so the status bar item shows guidance instead of jumping to the panel.
 - The status bar supports a single item; free reordering of multiple metrics is not possible.
 
