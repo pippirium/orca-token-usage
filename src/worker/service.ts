@@ -139,7 +139,7 @@ export class UsageService {
       capabilities: [],
       limitations: [
         'Tokscale v4.23.1 day/model and session/workspace projections do not share stable event keys; overlap reconciliation is conservative and exact indefinite-history reconstruction remains approval-gated P0 work.',
-        'Orca 1.4.281 components panels have no public custom-color/SVG heatmap surface or API to focus a specific sidebar panel.',
+        'Orca 1.4.281 exposes no public API to focus a specific sidebar panel; the status bar item shows guidance instead.',
         'Windows/Linux install and CLI execution paths are implemented behind the adapter but not machine-validated in this macOS development environment.'
       ]
     }

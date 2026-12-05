@@ -43,7 +43,6 @@ const dictionaries = {
     error: 'Error',
     installRequired: 'Tokscale CLI was not found. Install the pinned version into the plugin-managed directory, or configure an existing compatible CLI after validation.',
     statusClickUnsupported: 'Orca 1.4.281 exposes no public API that opens a specific sidebar panel. Use the Token Usage icon in the right sidebar.',
-    heatmapColorLimited: 'Exact GitHub green and per-model custom colors are not exposed by Orca components 1.4.281; this view uses accessible theme tones and preserves exact values in text.',
     remoteWorkspaceUnsupported: 'Remote workspaces are not attributed in v1.'
   },
   ja: {
@@ -88,7 +87,6 @@ const dictionaries = {
     error: 'エラー',
     installRequired: 'Tokscale CLI が見つかりません。固定版をプラグイン管理領域に導入するか、検証済みの既存CLIを設定してください。',
     statusClickUnsupported: 'Orca 1.4.281には特定のサイドバーパネルを開く公開APIがありません。右サイドバーの Token Usage アイコンを使用してください。',
-    heatmapColorLimited: 'Orca components 1.4.281は正確なGitHub緑やモデル別カスタム色を公開していません。テーマトーンで近似し、実数は文字で表示します。',
     remoteWorkspaceUnsupported: 'v1ではリモートWorkspaceへ帰属しません。'
   }
 } as const
