@@ -1,0 +1,93 @@
+{
+  "meta": {
+    "generatedAt": "2025-01-03T00:00:00Z",
+    "version": "4.23.1",
+    "dateRange": {
+      "start": "2025-01-02",
+      "end": "2025-01-02"
+    }
+  },
+  "summary": {
+    "totalTokens": 137,
+    "totalCost": 1.25,
+    "totalDays": 1,
+    "activeDays": 1,
+    "averagePerDay": 137,
+    "maxCostInSingleDay": 1.25,
+    "clients": [
+      "claude"
+    ],
+    "models": [
+      "claude-sonnet-4"
+    ],
+    "costProvenance": {
+      "kind": "estimated",
+      "estimateSource": "catalog"
+    }
+  },
+  "years": [
+    {
+      "year": "2025",
+      "totalTokens": 137,
+      "totalCost": 1.25,
+      "range": {
+        "start": "2025-01-02",
+        "end": "2025-01-02"
+      },
+      "costProvenance": {
+        "kind": "estimated",
+        "estimateSource": "catalog"
+      }
+    }
+  ],
+  "contributions": [
+    {
+      "date": "2025-01-02",
+      "totals": {
+        "tokens": 137,
+        "cost": 1.25,
+        "messages": 1,
+        "costProvenance": {
+          "kind": "estimated",
+          "estimateSource": "catalog"
+        }
+      },
+      "intensity": 3,
+      "tokenBreakdown": {
+        "input": 100,
+        "output": 20,
+        "reasoning": 2,
+        "cacheRead": 10,
+        "cacheWrite": 5
+      },
+      "clients": [
+        {
+          "client": "claude",
+          "modelId": "claude-sonnet-4",
+          "providerId": "anthropic",
+          "tokens": {
+            "input": 100,
+            "output": 20,
+            "reasoning": 2,
+            "cacheRead": 10,
+            "cacheWrite": 5
+          },
+          "cost": 1.25,
+          "messages": 1,
+          "costProvenance": {
+            "kind": "estimated",
+            "estimateSource": "catalog"
+          }
+        }
+      ],
+      "activeTimeMs": 60000
+    }
+  ],
+  "timeMetrics": {
+    "totalActiveTimeMs": 60000,
+    "sessionCount": 1,
+    "maxConcurrentSessions": 1,
+    "longestContinuousMs": 60000
+  },
+  "mcpServers": []
+}

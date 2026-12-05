@@ -1,0 +1,169 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
+  "manifestVersion": 2,
+  "id": "token-usage",
+  "name": "Token Usage",
+  "version": "0.1.0",
+  "description": "Local-first token usage dashboard powered by Tokscale CLI reports.",
+  "engines": {
+    "orca": ">=1.4.248"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "token-usage",
+        "title": "Token Usage",
+        "icon": "bar-chart-3",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ],
+    "commands": [
+      {
+        "id": "tokenUsage.open",
+        "title": "Open Token Usage"
+      },
+      {
+        "id": "tokenUsage.refresh",
+        "title": "Refresh Token Usage"
+      }
+    ],
+    "events": [
+      {
+        "on": "workspace.changed"
+      }
+    ],
+    "settings": [
+      {
+        "key": "cliPath",
+        "title": "Tokscale CLI path",
+        "description": "Optional existing tokscale executable. Leave empty to use PATH or the plugin-managed installation. The plugin never updates a user-managed CLI without separate approval.",
+        "type": "string",
+        "default": "",
+        "maxLength": 1024,
+        "placeholder": "tokscale"
+      },
+      {
+        "key": "refreshMinutes",
+        "title": "Refresh interval (minutes)",
+        "description": "How often Token Usage collects local Tokscale reports after the previous run finishes.",
+        "type": "integer",
+        "default": 5,
+        "minimum": 1,
+        "maximum": 1440
+      },
+      {
+        "key": "currency",
+        "title": "Currency",
+        "type": "string",
+        "default": "USD",
+        "enum": [
+          "USD",
+          "JPY"
+        ],
+        "enumLabels": [
+          "USD",
+          "JPY"
+        ]
+      },
+      {
+        "key": "colorMode",
+        "title": "Heatmap color mode",
+        "description": "Orca components currently expose theme tones rather than exact custom colors; the selected mode is preserved for the adapter boundary.",
+        "type": "string",
+        "default": "green",
+        "enum": [
+          "green",
+          "model"
+        ],
+        "enumLabels": [
+          "GitHub-style green",
+          "Model color"
+        ]
+      },
+      {
+        "key": "workspaceScope",
+        "title": "Workspace rollup",
+        "type": "string",
+        "default": "worktree",
+        "enum": [
+          "worktree",
+          "repository"
+        ],
+        "enumLabels": [
+          "Worktree",
+          "Repository"
+        ]
+      },
+      {
+        "key": "language",
+        "title": "Language",
+        "type": "string",
+        "default": "auto",
+        "enum": [
+          "auto",
+          "en",
+          "ja"
+        ],
+        "enumLabels": [
+          "Auto",
+          "English",
+          "日本語"
+        ]
+      },
+      {
+        "key": "statusMetric",
+        "title": "Status bar metric",
+        "type": "string",
+        "default": "today",
+        "enum": [
+          "today",
+          "week",
+          "month",
+          "all",
+          "cost"
+        ],
+        "enumLabels": [
+          "Today",
+          "This week",
+          "This month",
+          "All time",
+          "Estimated cost"
+        ]
+      },
+      {
+        "key": "showStatusBar",
+        "title": "Show status bar item",
+        "type": "boolean",
+        "default": true
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "usage",
+        "text": "TU —",
+        "icon": "bar-chart-3",
+        "tooltip": "Token Usage",
+        "command": "tokenUsage.open"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "storage:own"
+    },
+    {
+      "kind": "settings:own"
+    },
+    {
+      "kind": "workspace:read"
+    },
+    {
+      "kind": "notifications:show"
+    }
+  ],
+  "license": "MIT"
+}

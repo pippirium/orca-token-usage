@@ -1,0 +1,16 @@
+# Local secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local environments and generated caches
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+.DS_Store
+
+# Optional Quality Loop local events (when configured for in-repo storage)
+.agent-quality-loop/

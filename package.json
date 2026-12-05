@@ -1,0 +1,17 @@
+{
+  "name": "token-usage",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-first token usage dashboard for Orca, powered by Tokscale CLI reports.",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "test": "orca plugin test .",
+    "validate": "orca plugin validate .",
+    "check": "orca plugin check .",
+    "verify": "pnpm typecheck && pnpm test && pnpm validate && pnpm check"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

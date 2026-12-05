@@ -1,0 +1,52 @@
+{
+  "groupBy": "client,session,model",
+  "entries": [
+    {
+      "client": "claude",
+      "sessionId": "session-1",
+      "model": "claude-sonnet-4",
+      "provider": "anthropic",
+      "input": 100,
+      "output": 20,
+      "cacheRead": 10,
+      "cacheWrite": 5,
+      "reasoning": 2,
+      "messageCount": 1,
+      "cost": 1.25,
+      "mergedClients": null,
+      "performance": {
+        "msPer1KTokens": 437.956204379562,
+        "totalDurationMs": 60000,
+        "timedTokens": 137,
+        "sampleCount": 1,
+        "tokenCoverage": 1.0
+      }
+    }
+  ],
+  "totalInput": 100,
+  "totalOutput": 20,
+  "totalCacheRead": 10,
+  "totalCacheWrite": 5,
+  "totalMessages": 1,
+  "totalCost": 1.25,
+  "processingTimeMs": 2,
+  "undatedTokens": {
+    "input": 0,
+    "output": 0,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "cacheWrite1h": 0,
+    "reasoning": 0
+  },
+  "diagnostics": [],
+  "claudeDesktopCache": {
+    "cacheDatabases": 0,
+    "conversations": 0,
+    "products": {},
+    "truncatedConversations": 0,
+    "decodeErrors": 0,
+    "counterResets": 0,
+    "messagesWithoutUsage": 0,
+    "warnings": []
+  }
+}
