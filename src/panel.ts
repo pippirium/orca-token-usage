@@ -51,6 +51,8 @@ interface PanelStore {
   activeTab: 'overview' | 'activity' | 'models' | 'workspace' | 'settings'
 }
 
+let heatmapScrolledToEnd = false
+
 const store: PanelStore = {
   loading: true,
   state: null,
@@ -557,13 +559,36 @@ function tabContent(data: OverviewResult, state: PluginStateResult, settings: Ru
   }
 }
 
+function captureScroll(): { window: [number, number]; regions: [string, number, number][] } {
+  const regions: [string, number, number][] = []
+  Array.from(document.querySelectorAll<HTMLElement>('.tablewrap, .hm-scroll')).forEach((element, index) => {
+    if (element.scrollTop !== 0 || element.scrollLeft !== 0) regions.push([`${element.className}:${index}`, element.scrollTop, element.scrollLeft])
+  })
+  return { window: [window.scrollX, window.scrollY], regions }
+}
+
+function restoreScroll(snapshot: ReturnType<typeof captureScroll>): void {
+  window.scrollTo(snapshot.window[0], snapshot.window[1])
+  const elements = Array.from(document.querySelectorAll<HTMLElement>('.tablewrap, .hm-scroll'))
+  for (const [key, top, left] of snapshot.regions) {
+    const index = Number(key.split(':')[1])
+    const element = elements[index]
+    if (element) {
+      element.scrollTop = top
+      element.scrollLeft = left
+    }
+  }
+}
+
 function render(): void {
   const root = document.getElementById('root')
   if (!root) return
   const activeElement = document.activeElement as HTMLElement | null
   const focusKey = activeElement?.dataset?.fk
+  const focusDate = activeElement?.classList.contains('hm-cell') ? activeElement.dataset.date : undefined
   const selectionStart = (activeElement as HTMLTextAreaElement | HTMLInputElement)?.selectionStart
   const selectionEnd = (activeElement as HTMLTextAreaElement | HTMLInputElement)?.selectionEnd
+  const scroll = captureScroll()
   clear(root)
 
   if (store.loading) {
@@ -608,6 +633,16 @@ function render(): void {
       if (selectionStart !== null && selectionStart !== undefined && 'setSelectionRange' in restored) {
         ;(restored as HTMLInputElement).setSelectionRange(selectionStart, selectionEnd ?? selectionStart)
       }
+    }
+  } else if (focusDate) {
+    root.querySelector<HTMLElement>(`.hm-cell[data-date="${focusDate}"]`)?.focus()
+  }
+  restoreScroll(scroll)
+  if (!heatmapScrolledToEnd) {
+    const region = root.querySelector<HTMLElement>('.hm-scroll')
+    if (region && region.scrollWidth > region.clientWidth) {
+      region.scrollLeft = region.scrollWidth
+      heatmapScrolledToEnd = true
     }
   }
 }
