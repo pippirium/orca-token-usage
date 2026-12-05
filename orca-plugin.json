@@ -17,8 +17,8 @@
         "id": "token-usage",
         "title": "Token Usage",
         "icon": "bar-chart-3",
-        "entry": "src/panel.tsx",
-        "ui": "components"
+        "entry": "src/panel.html",
+        "ui": "html"
       }
     ],
     "commands": [
